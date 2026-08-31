@@ -20,8 +20,7 @@ jobs:
       - name: Create dummy .env for CI
         run: |
           echo "SUPABASE_URL=https://placeholder.supabase.co" > .env
-          echo "SUPABASE_ANON_KEY=placeholder_key" >> .env
-
+          echo "SUPABASE_PUBLISHABLE_KEY=placeholder_key" >> .env
       - name: Install dependencies
         run: flutter pub get
 
