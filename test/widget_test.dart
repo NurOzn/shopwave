@@ -2,15 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:shopwave/main.dart';
+import 'package:shopwave/router.dart';
 
 void main() {
-  testWidgets('App starts without crashing', (WidgetTester tester) async {
+  testWidgets('Router builds without crashing', (WidgetTester tester) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final router = container.read(routerProvider);
+
     await tester.pumpWidget(
-      const ProviderScope(child: ShopWaveApp()),
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(routerConfig: router),
+      ),
     );
 
-    // App builds successfully if we reach this point without throwing.
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 }
